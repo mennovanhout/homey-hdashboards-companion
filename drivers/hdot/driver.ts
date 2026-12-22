@@ -1,5 +1,5 @@
 import Homey, {Device} from 'homey';
-import bonjour from 'bonjour';
+import { Bonjour } from 'bonjour-service';
 
 module.exports = class MyDriver extends Homey.Driver {
 
@@ -22,15 +22,18 @@ module.exports = class MyDriver extends Homey.Driver {
   }
 
   async onPairListDevices() {
-    const test = bonjour();
+    const test = new Bonjour();
 
     const services: any[] = [];
 
     test.find({ type: 'hdashboards' }, (service) => {
+      // TXT record keys are case-insensitive, bonjour-service keeps them as sent
+      const buildKey = Object.keys(service.txt ?? {}).find((key) => key.toLowerCase() === 'build');
+
       services.push({
         name: service.name,
         data: {
-          id: service.txt.build,
+          id: buildKey && service.txt[buildKey],
         },
         store: {
           host: service.host,
