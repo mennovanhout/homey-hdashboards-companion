@@ -1,5 +1,7 @@
 import Homey from 'homey';
 import axios from 'axios';
+import { Mode } from './lib/protect/engine';
+import { Protect } from './lib/protect/protect';
 
 // Turns #rrggbb and a transparency of 0 to 100 into #aarrggbb, which the
 // HDashboards app reads as is. Without transparency the color stays #rrggbb.
@@ -39,6 +41,7 @@ class HDashboardsCompanionApp extends Homey.App {
   anyDashboardHasOpened: Homey.FlowCardTrigger|undefined;
   aDashboardCardIsPressed: Homey.FlowCardTrigger|undefined;
   colorMemory: ColorMemory = {};
+  protect: Protect|undefined;
 
   async onInit() {
     this.setOptionCard = this.homey.flow.getActionCard('hd-set-option-to');
@@ -130,9 +133,28 @@ class HDashboardsCompanionApp extends Homey.App {
       return argsIdentifier.includes(state.identifier.trim().toLowerCase());
     });
 
+    const protectAlarm = this.homey.flow.getTriggerCard('protect-alarm');
+    const protectModeChanged = this.homey.flow.getTriggerCard('protect-mode-changed');
+    protectModeChanged.registerRunListener(async (args, state) => args.mode === 'any' || args.mode === state.mode);
+    this.protect = new Protect(
+      this.homey,
+      this.log.bind(this),
+      (device, type) => protectAlarm.trigger({ device, type }).catch(this.error),
+      (mode) => protectModeChanged.trigger({ mode }, { mode }).catch(this.error),
+    );
+    this.homey.flow.getConditionCard('protect-mode-is').registerRunListener(async (args) => args.mode === this.protect!.mode);
+    this.homey.flow.getActionCard('protect-set-mode').registerRunListener(async (args) => this.protect!.setMode(args.mode as Mode));
+
     // Start listening for webhook
     const id = Homey.env.WEBHOOK_ID;
     const secret = Homey.env.WEBHOOK_SECRET;
+
+    // A test version built without env.json has no webhook. Protect then asks the server itself
+    if (!id || !secret) {
+      this.error('No webhook in env.json: messages from hdashboards.app do not arrive');
+      this.protect.start(true).catch((error) => this.error('Protect did not start', error));
+      return;
+    }
 
     const myWebhook = await this.homey.cloud.createWebhook(id, secret, {});
     myWebhook.on('message', async (message: any) => {
@@ -164,6 +186,12 @@ class HDashboardsCompanionApp extends Homey.App {
         });
       }
 
+      // Something of Protect was changed in the HDashboards app. The message says no more than
+      // that; what changed is asked from hdashboards.app, with the key
+      if (message.body.event === 'hdashboards:protect') {
+        await this.protect!.refresh();
+      }
+
       if (message.body.event === 'hdashboards:on-tap') {
         await this.aDashboardCardIsPressed!.trigger({
           user: message.body.data.user,
@@ -171,6 +199,9 @@ class HDashboardsCompanionApp extends Homey.App {
         }, message.body.data);
       }
     });
+
+    // Not waited for: the flow cards above work without it
+    this.protect.start().catch((error) => this.error('Protect did not start', error));
 
     this.log('HDashboards companion app has been initialized');
   }

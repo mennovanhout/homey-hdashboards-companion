@@ -1,0 +1,72 @@
+{
+  "title": {
+    "en": "The mode of Protect changed",
+    "nl": "De stand van Protect is veranderd"
+  },
+  "titleFormatted": {
+    "en": "Protect changed to [[mode]]",
+    "nl": "Protect is veranderd naar [[mode]]"
+  },
+  "hint": {
+    "en": "HDashboards Protect is being tested and not available for everyone yet",
+    "nl": "HDashboards Protect wordt getest en is nog niet voor iedereen beschikbaar"
+  },
+  "args": [
+    {
+      "type": "dropdown",
+      "name": "mode",
+      "title": {
+        "en": "Mode",
+        "nl": "Stand"
+      },
+      "values": [
+        {
+          "id": "any",
+          "label": {
+            "en": "Any mode",
+            "nl": "Elke stand"
+          }
+        },
+        {
+          "id": "off",
+          "label": {
+            "en": "Off",
+            "nl": "Uit"
+          }
+        },
+        {
+          "id": "home",
+          "label": {
+            "en": "Home",
+            "nl": "Thuis"
+          }
+        },
+        {
+          "id": "night",
+          "label": {
+            "en": "Night",
+            "nl": "Nacht"
+          }
+        },
+        {
+          "id": "away",
+          "label": {
+            "en": "Away",
+            "nl": "Weg"
+          }
+        }
+      ]
+    }
+  ],
+  "tokens": [
+    {
+      "type": "string",
+      "name": "mode",
+      "title": {
+        "en": "Mode",
+        "nl": "Stand"
+      },
+      "example": "away"
+    }
+  ]
+}

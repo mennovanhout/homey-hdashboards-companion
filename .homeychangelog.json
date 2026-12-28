@@ -88,5 +88,8 @@
   },
   "3.3.0": {
     "en": "New flow card: set a card's background color with a transparency percentage."
+  },
+  "3.4.0": {
+    "en": "Prepares for HDashboards Protect, which is being tested: watches your sensors and cameras once you switch it on in the HDashboards app."
   }
 }

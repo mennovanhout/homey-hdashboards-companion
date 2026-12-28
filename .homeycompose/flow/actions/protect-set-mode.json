@@ -1,0 +1,54 @@
+{
+  "title": {
+    "en": "Set the mode of Protect",
+    "nl": "Zet Protect in een stand"
+  },
+  "titleFormatted": {
+    "en": "Set Protect to [[mode]]",
+    "nl": "Zet Protect op [[mode]]"
+  },
+  "hint": {
+    "en": "HDashboards Protect is being tested and not available for everyone yet",
+    "nl": "HDashboards Protect wordt getest en is nog niet voor iedereen beschikbaar"
+  },
+  "args": [
+    {
+      "type": "dropdown",
+      "name": "mode",
+      "title": {
+        "en": "Mode",
+        "nl": "Stand"
+      },
+      "values": [
+        {
+          "id": "off",
+          "label": {
+            "en": "Off",
+            "nl": "Uit"
+          }
+        },
+        {
+          "id": "home",
+          "label": {
+            "en": "Home",
+            "nl": "Thuis"
+          }
+        },
+        {
+          "id": "night",
+          "label": {
+            "en": "Night",
+            "nl": "Nacht"
+          }
+        },
+        {
+          "id": "away",
+          "label": {
+            "en": "Away",
+            "nl": "Weg"
+          }
+        }
+      ]
+    }
+  ]
+}
