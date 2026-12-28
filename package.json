@@ -4,6 +4,7 @@
   "main": "app.ts",
   "scripts": {
     "build": "tsc",
+    "test": "tsc && node --test test/*.test.js",
     "lint": "eslint --ext .js,.ts --ignore-path .gitignore ."
   },
   "devDependencies": {
@@ -19,6 +20,7 @@
     "@types/ws": "^8.5.13",
     "axios": "^1.22.0",
     "bonjour-service": "^1.4.4",
+    "homey-api": "^3.21.3",
     "ws": "^8.21.0"
   },
   "overrides": {

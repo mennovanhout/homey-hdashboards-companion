@@ -1,7 +1,7 @@
 {
   "_comment": "This file is generated. Please edit .homeycompose/app.json instead.",
   "id": "nl.mennovanhout.hdashboards-companion",
-  "version": "3.3.0",
+  "version": "3.4.0",
   "compatibility": ">=5.0.0",
   "sdk": 3,
   "platforms": [
@@ -192,6 +192,113 @@
         "id": "hdashboards-opened"
       },
       {
+        "title": {
+          "en": "Protect sounds the alarm",
+          "nl": "Protect slaat alarm"
+        },
+        "hint": {
+          "en": "HDashboards Protect is being tested and not available for everyone yet",
+          "nl": "HDashboards Protect wordt getest en is nog niet voor iedereen beschikbaar"
+        },
+        "tokens": [
+          {
+            "type": "string",
+            "name": "device",
+            "title": {
+              "en": "Device",
+              "nl": "Apparaat"
+            },
+            "example": {
+              "en": "Front door",
+              "nl": "Voordeur"
+            }
+          },
+          {
+            "type": "string",
+            "name": "type",
+            "title": {
+              "en": "Cause",
+              "nl": "Oorzaak"
+            },
+            "example": "opened"
+          }
+        ],
+        "id": "protect-alarm"
+      },
+      {
+        "title": {
+          "en": "The mode of Protect changed",
+          "nl": "De stand van Protect is veranderd"
+        },
+        "titleFormatted": {
+          "en": "Protect changed to [[mode]]",
+          "nl": "Protect is veranderd naar [[mode]]"
+        },
+        "hint": {
+          "en": "HDashboards Protect is being tested and not available for everyone yet",
+          "nl": "HDashboards Protect wordt getest en is nog niet voor iedereen beschikbaar"
+        },
+        "args": [
+          {
+            "type": "dropdown",
+            "name": "mode",
+            "title": {
+              "en": "Mode",
+              "nl": "Stand"
+            },
+            "values": [
+              {
+                "id": "any",
+                "label": {
+                  "en": "Any mode",
+                  "nl": "Elke stand"
+                }
+              },
+              {
+                "id": "off",
+                "label": {
+                  "en": "Off",
+                  "nl": "Uit"
+                }
+              },
+              {
+                "id": "home",
+                "label": {
+                  "en": "Home",
+                  "nl": "Thuis"
+                }
+              },
+              {
+                "id": "night",
+                "label": {
+                  "en": "Night",
+                  "nl": "Nacht"
+                }
+              },
+              {
+                "id": "away",
+                "label": {
+                  "en": "Away",
+                  "nl": "Weg"
+                }
+              }
+            ]
+          }
+        ],
+        "tokens": [
+          {
+            "type": "string",
+            "name": "mode",
+            "title": {
+              "en": "Mode",
+              "nl": "Stand"
+            },
+            "example": "away"
+          }
+        ],
+        "id": "protect-mode-changed"
+      },
+      {
         "id": "hdot-the-effect-changed",
         "title": {
           "en": "The effect changed",
@@ -295,6 +402,61 @@
           }
         ],
         "id": "dashboard-is-open-for-user"
+      },
+      {
+        "title": {
+          "en": "Protect !{{is|is not}} in a mode",
+          "nl": "Protect staat !{{|niet }}in een stand"
+        },
+        "titleFormatted": {
+          "en": "Protect !{{is|is not}} in mode [[mode]]",
+          "nl": "Protect staat !{{|niet }}in stand [[mode]]"
+        },
+        "hint": {
+          "en": "HDashboards Protect is being tested and not available for everyone yet",
+          "nl": "HDashboards Protect wordt getest en is nog niet voor iedereen beschikbaar"
+        },
+        "args": [
+          {
+            "type": "dropdown",
+            "name": "mode",
+            "title": {
+              "en": "Mode",
+              "nl": "Stand"
+            },
+            "values": [
+              {
+                "id": "off",
+                "label": {
+                  "en": "Off",
+                  "nl": "Uit"
+                }
+              },
+              {
+                "id": "home",
+                "label": {
+                  "en": "Home",
+                  "nl": "Thuis"
+                }
+              },
+              {
+                "id": "night",
+                "label": {
+                  "en": "Night",
+                  "nl": "Nacht"
+                }
+              },
+              {
+                "id": "away",
+                "label": {
+                  "en": "Away",
+                  "nl": "Weg"
+                }
+              }
+            ]
+          }
+        ],
+        "id": "protect-mode-is"
       },
       {
         "id": "hdot-effect-is-set-to",
@@ -447,6 +609,61 @@
           }
         ],
         "id": "open-dashboard-for-user-tag"
+      },
+      {
+        "title": {
+          "en": "Set the mode of Protect",
+          "nl": "Zet Protect in een stand"
+        },
+        "titleFormatted": {
+          "en": "Set Protect to [[mode]]",
+          "nl": "Zet Protect op [[mode]]"
+        },
+        "hint": {
+          "en": "HDashboards Protect is being tested and not available for everyone yet",
+          "nl": "HDashboards Protect wordt getest en is nog niet voor iedereen beschikbaar"
+        },
+        "args": [
+          {
+            "type": "dropdown",
+            "name": "mode",
+            "title": {
+              "en": "Mode",
+              "nl": "Stand"
+            },
+            "values": [
+              {
+                "id": "off",
+                "label": {
+                  "en": "Off",
+                  "nl": "Uit"
+                }
+              },
+              {
+                "id": "home",
+                "label": {
+                  "en": "Home",
+                  "nl": "Thuis"
+                }
+              },
+              {
+                "id": "night",
+                "label": {
+                  "en": "Night",
+                  "nl": "Nacht"
+                }
+              },
+              {
+                "id": "away",
+                "label": {
+                  "en": "Away",
+                  "nl": "Weg"
+                }
+              }
+            ]
+          }
+        ],
+        "id": "protect-set-mode"
       },
       {
         "title": {

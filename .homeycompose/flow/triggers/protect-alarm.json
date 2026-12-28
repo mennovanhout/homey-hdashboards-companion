@@ -1,0 +1,33 @@
+{
+  "title": {
+    "en": "Protect sounds the alarm",
+    "nl": "Protect slaat alarm"
+  },
+  "hint": {
+    "en": "HDashboards Protect is being tested and not available for everyone yet",
+    "nl": "HDashboards Protect wordt getest en is nog niet voor iedereen beschikbaar"
+  },
+  "tokens": [
+    {
+      "type": "string",
+      "name": "device",
+      "title": {
+        "en": "Device",
+        "nl": "Apparaat"
+      },
+      "example": {
+        "en": "Front door",
+        "nl": "Voordeur"
+      }
+    },
+    {
+      "type": "string",
+      "name": "type",
+      "title": {
+        "en": "Cause",
+        "nl": "Oorzaak"
+      },
+      "example": "opened"
+    }
+  ]
+}
