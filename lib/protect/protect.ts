@@ -76,7 +76,9 @@ export class Protect {
     return this.active ? this.engine.mode : null;
   }
 
-  async start() {
+  // Without a webhook nobody tells us about a change, so then we keep asking
+  async start(keepAsking = false) {
+    if (keepAsking) this.homey.setInterval(() => this.refresh(), 15 * 1000);
     this.homeyId = await this.homey.cloud.getHomeyId();
     this.homey.settings.on('set', (name: string) => {
       if (name === 'key') this.refresh();

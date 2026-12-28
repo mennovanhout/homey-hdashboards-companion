@@ -149,6 +149,13 @@ class HDashboardsCompanionApp extends Homey.App {
     const id = Homey.env.WEBHOOK_ID;
     const secret = Homey.env.WEBHOOK_SECRET;
 
+    // A test version built without env.json has no webhook. Protect then asks the server itself
+    if (!id || !secret) {
+      this.error('No webhook in env.json: messages from hdashboards.app do not arrive');
+      this.protect.start(true).catch((error) => this.error('Protect did not start', error));
+      return;
+    }
+
     const myWebhook = await this.homey.cloud.createWebhook(id, secret, {});
     myWebhook.on('message', async (message: any) => {
       if (message.body.event === 'hdashboards:clear-cache') {
