@@ -8,8 +8,8 @@
     "nl": "Zet Protect op [[mode]]"
   },
   "hint": {
-    "en": "HDashboards Protect is being tested and not available for everyone yet",
-    "nl": "HDashboards Protect wordt getest en is nog niet voor iedereen beschikbaar"
+    "en": "For homes where HDashboards Protect is set up in the HDashboards app",
+    "nl": "Voor huizen waar HDashboards Protect is ingesteld in de HDashboards-app"
   },
   "args": [
     {

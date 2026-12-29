@@ -91,5 +91,8 @@
   },
   "3.4.0": {
     "en": "Prepares for HDashboards Protect, which is being tested: watches your sensors and cameras once you switch it on in the HDashboards app."
+  },
+  "3.4.1": {
+    "en": "Asks for less access to your Homey: only devices, users and who is home. Also prepares for HDashboards Protect, which does nothing until you set it up in the HDashboards app."
   }
 }
