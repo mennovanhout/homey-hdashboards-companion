@@ -1,6 +1,6 @@
 {
   "id": "nl.mennovanhout.hdashboards-companion",
-  "version": "3.4.0",
+  "version": "3.4.1",
   "compatibility": ">=5.0.0",
   "sdk": 3,
   "platforms": [
@@ -18,6 +18,12 @@
   "permissions": [
     "homey:manager:api",
     "homey:app:nl.mennovanhout.hdashboards-companion"
+  ],
+  "apiScopes": [
+    "homey.device.readonly",
+    "homey.device.control",
+    "homey.user.readonly",
+    "homey.presence.readonly"
   ],
   "source": "https://github.com/mennovanhout/homey-hdashboards-companion",
   "images": {

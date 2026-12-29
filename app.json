@@ -1,7 +1,7 @@
 {
   "_comment": "This file is generated. Please edit .homeycompose/app.json instead.",
   "id": "nl.mennovanhout.hdashboards-companion",
-  "version": "3.4.0",
+  "version": "3.4.1",
   "compatibility": ">=5.0.0",
   "sdk": 3,
   "platforms": [
@@ -19,6 +19,12 @@
   "permissions": [
     "homey:manager:api",
     "homey:app:nl.mennovanhout.hdashboards-companion"
+  ],
+  "apiScopes": [
+    "homey.device.readonly",
+    "homey.device.control",
+    "homey.user.readonly",
+    "homey.presence.readonly"
   ],
   "source": "https://github.com/mennovanhout/homey-hdashboards-companion",
   "images": {
@@ -197,8 +203,8 @@
           "nl": "Protect slaat alarm"
         },
         "hint": {
-          "en": "HDashboards Protect is being tested and not available for everyone yet",
-          "nl": "HDashboards Protect wordt getest en is nog niet voor iedereen beschikbaar"
+          "en": "For homes where HDashboards Protect is set up in the HDashboards app",
+          "nl": "Voor huizen waar HDashboards Protect is ingesteld in de HDashboards-app"
         },
         "tokens": [
           {
@@ -235,8 +241,8 @@
           "nl": "Protect is veranderd naar [[mode]]"
         },
         "hint": {
-          "en": "HDashboards Protect is being tested and not available for everyone yet",
-          "nl": "HDashboards Protect wordt getest en is nog niet voor iedereen beschikbaar"
+          "en": "For homes where HDashboards Protect is set up in the HDashboards app",
+          "nl": "Voor huizen waar HDashboards Protect is ingesteld in de HDashboards-app"
         },
         "args": [
           {
@@ -413,8 +419,8 @@
           "nl": "Protect staat !{{|niet }}in stand [[mode]]"
         },
         "hint": {
-          "en": "HDashboards Protect is being tested and not available for everyone yet",
-          "nl": "HDashboards Protect wordt getest en is nog niet voor iedereen beschikbaar"
+          "en": "For homes where HDashboards Protect is set up in the HDashboards app",
+          "nl": "Voor huizen waar HDashboards Protect is ingesteld in de HDashboards-app"
         },
         "args": [
           {
@@ -620,8 +626,8 @@
           "nl": "Zet Protect op [[mode]]"
         },
         "hint": {
-          "en": "HDashboards Protect is being tested and not available for everyone yet",
-          "nl": "HDashboards Protect wordt getest en is nog niet voor iedereen beschikbaar"
+          "en": "For homes where HDashboards Protect is set up in the HDashboards app",
+          "nl": "Voor huizen waar HDashboards Protect is ingesteld in de HDashboards-app"
         },
         "args": [
           {
