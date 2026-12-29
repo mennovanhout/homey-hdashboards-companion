@@ -136,7 +136,8 @@ export class ProtectEngine {
   private devices = new Map<string, DeviceSetup>();
   private settings: Setup['settings'] | null = null;
   private excluded = new Set<string>();
-  private entry: { until: number; deviceId: string } | null = null;
+  // Someone is coming in. The devices are those that sound the alarm when the time is over, first one first
+  private entry: { until: number; deviceIds: string[] } | null = null;
   private lastSeen = new Map<string, number>();
   private lastPicture = new Map<string, number>();
   private wasNight: boolean | null = null;
@@ -162,6 +163,13 @@ export class ProtectEngine {
         this.entry = null;
         this.output.modeChanged(this.mode);
       }
+    }
+
+    if (this.entry) {
+      // Whoever muted the door that opened doesn't expect its alarm anymore. What else went off
+      // in the meantime still counts.
+      this.entry.deviceIds = this.entry.deviceIds.filter((id) => this.devices.get(id)?.modes.includes(this.mode));
+      if (this.entry.deviceIds.length === 0) this.entry = null;
     }
 
     if (this.alarmSince !== null && !setup.alarm && (setup.alarm_stopped_at ?? 0) >= this.alarmSince) {
@@ -296,7 +304,7 @@ export class ProtectEngine {
   // Everything that happens because time passes. minutes is the time of day at the house.
   tick(now: number, minutes: number) {
     if (this.entry && now >= this.entry.until) {
-      const device = this.devices.get(this.entry.deviceId);
+      const device = this.devices.get(this.entry.deviceIds[0]);
       this.entry = null;
       if (device) this.happened(device, 'alarm', now, true);
     }
@@ -362,13 +370,14 @@ export class ProtectEngine {
 
     if (alarms && this.alarmSince === null && this.entry === null && delay > 0 && (device.role === 'door' || device.role === 'lock')) {
       // Whoever comes in through a door gets time to switch Protect off
-      this.entry = { until: now + delay, deviceId: device.id };
+      this.entry = { until: now + delay, deviceIds: [device.id] };
       this.happened(device, type, now, false);
       return;
     }
 
     // On the way to do so they also pass the motion sensors, but a window is no way in
     const waiting = this.entry !== null && device.role !== 'window';
+    if (this.entry && waiting && alarms && !this.entry.deviceIds.includes(device.id)) this.entry.deviceIds.push(device.id);
     this.happened(device, type, now, alarms && !waiting);
   }
 
