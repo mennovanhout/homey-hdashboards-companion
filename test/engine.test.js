@@ -82,6 +82,28 @@ test('without that the alarm goes off when the time is over, with a picture', ()
   assert.deepEqual([events.at(-1).is_alarm, events.at(-1).cameras], [true, ['porch']]);
 });
 
+test('a door that is muted while someone comes in sounds no alarm', () => {
+  const { engine, log, setup } = house();
+  engine.setMode('away', null, START);
+  engine.capability('door', 'alarm_contact', true, START + 1000);
+  engine.apply({ ...setup, version: 2, devices: setup.devices.map((device) => (device.id === 'door' ? { ...device, modes: [] } : device)) });
+  assert.equal(engine.entryUntil, null);
+  engine.tick(START + 40000, NOON);
+  assert.deepEqual(log, ['away']);
+});
+
+test('what else went off while someone comes in still sounds the alarm', () => {
+  const { engine, log, setup } = house();
+  engine.setMode('away', null, START);
+  engine.capability('door', 'alarm_contact', true, START + 1000);
+  engine.capability('hall', 'alarm_motion', true, START + 2000);
+  engine.apply({ ...setup, version: 2, devices: setup.devices.map((device) => (device.id === 'door' ? { ...device, modes: [] } : device)) });
+  engine.tick(START + 30000, NOON);
+  assert.deepEqual(log, ['away']);
+  engine.tick(START + 31000, NOON);
+  assert.deepEqual(log, ['away', 'alarm:alarm:hall']);
+});
+
 test('a window or movement without a door sounds the alarm at once, and only once', () => {
   const { engine, log } = house();
   engine.setMode('away', null, START);
