@@ -210,3 +210,15 @@ test('cameras name what they see in many ways', () => {
   assert.ok(isWatched('camera', 'alarm_motion') && isWatched('camera', 'alarm_person') && isWatched('camera', 'alarm_motion.vehicle'));
   assert.ok(!isWatched('camera', 'alarm_recording') && !isWatched('camera', 'last_motion_at') && !isWatched('door', 'alarm_motion'));
 });
+
+test('a sensor gets its own picture right after its camera took one for itself', () => {
+  const { engine, events } = house();
+  engine.capability('porch', 'alarm_motion', true, START);
+  engine.capability('door', 'alarm_contact', true, START + 5000);
+  assert.deepEqual(events.map((event) => [event.device_id, event.cameras]), [['porch', ['porch']], ['door', ['porch']]]);
+
+  // Opened again within half a minute: one picture is enough
+  engine.capability('door', 'alarm_contact', false, START + 6000);
+  engine.capability('door', 'alarm_contact', true, START + 8000);
+  assert.deepEqual([events.at(-1).type, events.at(-1).has_picture], ['opened', false]);
+});

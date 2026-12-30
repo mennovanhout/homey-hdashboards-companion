@@ -139,6 +139,7 @@ export class ProtectEngine {
   // Someone is coming in. The devices are those that sound the alarm when the time is over, first one first
   private entry: { until: number; deviceIds: string[] } | null = null;
   private lastSeen = new Map<string, number>();
+  // Per camera and the device it was for
   private lastPicture = new Map<string, number>();
   private wasNight: boolean | null = null;
   private knowsPeople = false;
@@ -404,13 +405,16 @@ export class ProtectEngine {
   private cameras(device: DeviceSetup, now: number, isAlarm: boolean): string[] {
     const ids = device.role === 'camera' ? [device.id] : device.camera_ids;
     const someoneHome = [...this.people.values()].some((person) => person.home);
+    // A sensor doesn't wait for a picture that the camera took for itself: the server drops that one
+    // when nobody wants to keep what the camera sees
+    const slot = (id: string) => `${id}:${device.id}`;
     const allowed = ids.filter((id) => {
       const camera = this.devices.get(id);
       if (!camera || camera.role !== 'camera' || !camera.store_pictures) return false;
       if (camera.indoor && !isAlarm && (someoneHome || !this.knowsPeople)) return false;
-      return isAlarm || now - (this.lastPicture.get(id) ?? -PICTURE_REPEAT_MS) >= PICTURE_REPEAT_MS;
+      return isAlarm || now - (this.lastPicture.get(slot(id)) ?? -PICTURE_REPEAT_MS) >= PICTURE_REPEAT_MS;
     });
-    if (allowed.length > 0) this.lastPicture.set(allowed[0], now);
+    if (allowed.length > 0) this.lastPicture.set(slot(allowed[0]), now);
     return allowed;
   }
 
